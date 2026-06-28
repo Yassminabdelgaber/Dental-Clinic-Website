@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Book Appointment</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="appointments.html">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+<section class="booking-page">
+    <div class="container">
+        <div class="booking-wrapper">
+            <div class="booking-info">
+                <h2>Book Your Visit</h2>
+                <p>Take the first step towards a healthier smile. Fill out the form and our team will confirm your slot within 2 hours.</p>
+                <div class="contact-mini">
+                    <span>📞 +20</span>
+                    <span>📍 123 Health St, Medical Center</span>
+                </div>
+            </div>
+
+            <form class="booking-form">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="full name" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" placeholder="+20..." required>
+                    </div>
+                    <div class="form-group">
+                        <label>Select Service</label>
+                        <select>
+                            <option>General Checkup</option>
+                            <option>Teeth Whitening</option>
+                            <option>Dental Implants</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Preferred Date</label>
+                        <input type="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Preferred Time</label>
+                        <select>
+                            <option>Morning (09:00 - 12:00)</option>
+                            <option>Afternoon (13:00 - 17:00)</option>
+                            <option>Evening (18:00 - 21:00)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-booking">CONFIRM APPOINTMENT →</button>
+            </form>
+        </div>
+    </div>
+</section>
+<div id="modal-overlay" class="modal-overlay">
+    <div id="success-modal" class="modal-card">
+        <div class="modal-icon success">✓</div>
+        <h3>Appointment Confirmed!</h3>
+        <p>Your visit has been scheduled successfully. See you soon!</p>
+        <button onclick="closeModal()">Great!</button>
+    </div>
+
+    <div id="error-modal" class="modal-card">
+        <div class="modal-icon error">✕</div>
+        <h3>Slot Unavailable</h3>
+        <p>Sorry, this time slot is already taken. Please choose another time.</p>
+        <button onclick="closeModal()">Try Again</button>
+    </div>
+</div>
+ <script>
+    const bookingForm = document.querySelector('.booking-form');
+bookingForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.querySelector('input[type="text"]').value;
+    const phone = document.querySelector('input[type="tel"]').value;
+    const date = document.querySelector('input[type="date"]').value;
+    const selects = document.querySelectorAll('select');
+    const service = selects[0].value;
+    const time = selects[1].value;
+    if (!name || !phone || !date) {
+        alert("Please fill all fields");
+        return;
+    }
+    const bookedAppointments = [
+        { date: "2026-04-20", time: "Morning (09:00 - 12:00)" },
+        { date: "2026-04-21", time: "Evening (18:00 - 21:00)" }
+    ];
+    const isBooked = bookedAppointments.some(app =>
+        app.date === date && app.time === time
+    );   
+    if (isBooked) {
+        document.getElementById('modal-overlay').style.display = 'flex';
+        document.getElementById('error-modal').style.display = 'block';
+        document.getElementById('success-modal').style.display = 'none';
+        return;
+    }
+    const newBooking = {
+        id: Date.now(),
+        name,
+        phone,
+        service,
+        date,
+        time
+    };
+    const existing = JSON.parse(localStorage.getItem('clinicBookings')) || [];
+    existing.push(newBooking);
+    localStorage.setItem('clinicBookings', JSON.stringify(existing));
+
+  
+    localStorage.setItem('lastBooking', JSON.stringify(newBooking));
+
+    window.location.href = "confermation.html";
+});
+ </script>
+</body>
+</html>
+
+
+

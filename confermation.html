@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Booking Confirmation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  font-family: Arial;
+  background: #f8fbff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.box {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  width: 350px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+h2 {
+  color: #0077b6;
+}
+
+p {
+  margin: 10px 0;
+  color: #555;
+}
+
+button {
+  margin-top: 15px;
+  padding: 10px;
+  width: 100%;
+  background: #0077b6;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+<div class="box">
+  <h2>✅ Booking Confirmed!</h2>
+  <p><strong>Name:</strong> <span id="name"></span></p>
+  <p><strong>Phone:</strong> <span id="phone"></span></p>
+  <p><strong>Date:</strong> <span id="date"></span></p>
+  <p><strong>Time:</strong> <span id="time"></span></p>
+  <p><strong>Booking ID:</strong> <span id="id"></span></p>
+  <button onclick="goHome()">Back to Home</button>
+</div>
+<script>
+let data = JSON.parse(localStorage.getItem("lastBooking"));
+if (data) {
+  document.getElementById("name").innerText = data.name;
+  document.getElementById("phone").innerText = data.phone;
+  document.getElementById("date").innerText = data.date;
+  document.getElementById("time").innerText = data.time;
+}
+function goHome() {
+  window.location.href = "index.html";
+}
+let bookingId = Math.floor(Math.random() * 100000);
+booking.id = bookingId;
+</script>
+</body>
+</html>
